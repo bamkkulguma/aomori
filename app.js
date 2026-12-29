@@ -73,9 +73,6 @@
     "ic-cat-shop":
       '<svg viewBox="0 0 64 64" class="art"><path d="M18 14l14 8 14-8 12 9-6 12-5-3v22H17V32l-5 3-6-12z" fill="#3E5C9A"/><path d="M18 14l14 8-6 11-8-7z" fill="#2C447A"/><path d="M46 14l-14 8 6 11 8-7z" fill="#2C447A"/><path d="M32 22v32" stroke="#2C447A" stroke-width="2.4"/><path d="M24 30l8-8 8 8" fill="none" stroke="#EB5757" stroke-width="3.4" stroke-linejoin="round"/><circle cx="25" cy="42" r="2.4" fill="#FFCF33"/><circle cx="39" cy="42" r="2.4" fill="#FFCF33"/><circle cx="32" cy="36" r="2.4" fill="#FFCF33"/></svg>',
 
-    "ic-cat-stay":
-      '<svg viewBox="0 0 64 64" class="art"><path d="M48 8a9 9 0 1 0 7 15 7.5 7.5 0 0 1-7-15z" fill="#FFCF33"/><rect x="6" y="22" width="11" height="26" rx="4.5" fill="#0E8C80"/><rect x="6" y="38" width="52" height="10" rx="4" fill="#12A594"/><rect x="16" y="29" width="16" height="10" rx="4.5" fill="#fff"/><path d="M34 30h18c5.5 0 8 3.5 8 8v1H34z" fill="#CDEFEA"/><rect x="10" y="47" width="6" height="9" rx="2.5" fill="#0E8C80"/><rect x="48" y="47" width="6" height="9" rx="2.5" fill="#0E8C80"/></svg>',
-
     "ic-star":
       '<svg viewBox="0 0 64 64" class="art"><path d="M32 7l7.4 15.2 16.6 2.4-12 11.7 2.8 16.6L32 44.9 17.2 52.9 20 36.3 8 24.6l16.6-2.4z" fill="#FFC21A" stroke="#E0A100" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 24c2-4 7-6 11-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
 
