@@ -1107,66 +1107,8 @@ window.PLACES_DATA.aomori = [
   "gmap": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%B6%E3%81%9F%E3%81%AE%E5%AE%B6%20%E3%83%AF%E3%83%BB%E3%83%A9%E3%83%83%E3%82%BB%20%E9%9D%92%E6%A3%AE%E5%B8%82%E5%AE%89%E6%96%B91-1-1"
  },
  {
-  "id": "relabo",
-  "no": 45,
-  "area": "aomori",
-  "cat": "stay",
-  "name": "리라보 메디컬 스파 & 스테이",
-  "ja": "ReLabo MedicalSpa & Stay",
-  "lat": 40.828832,
-  "lng": 140.734562,
-  "rating": null,
-  "price": null,
-  "priceFrom": null,
-  "closed": [],
-  "hours": "체크인 15:00 · 체크아웃 11:00",
-  "desc": "아오모리역 동쪽 출구 빌딩 4~6층, 역과 바로 이어지는 웰니스 호텔. 세계 최초 WELL PLATINUM 인증 호텔로 6층에 천연 온천·스파·요가 스튜디오, 4층 레스토랑·바 'THE BLUE'가 있어요. 짐 옮기기 편한 역 직결 위치.",
-  "photo": "images/relabo.jpg",
-  "tabelog": null,
-  "gmap": "https://maps.google.com/?cid=9173725327391581548",
-  "savedByUser": true,
-  "userList": [
-   "숙소"
-  ],
-  "googleName": "ReLabo Medical Spa & Stay",
-  "googleRating": 4.7,
-  "googleReviews": 404,
-  "googleCategory": "호텔",
-  "googleCid": "9173725327391581548",
-  "mapsUrl": "https://maps.google.com/?cid=9173725327391581548"
- },
- {
-  "id": "dormy-aomori",
-  "no": 46,
-  "area": "aomori",
-  "cat": "stay",
-  "name": "도미인 아오모리 (천연온천 아와유키노유)",
-  "ja": "天然温泉 淡雪の湯 ドーミーイン青森",
-  "lat": 40.82607,
-  "lng": 140.741738,
-  "rating": null,
-  "price": null,
-  "priceFrom": null,
-  "closed": [],
-  "hours": "체크인 15:00 · 13F 대욕장 15:00~翌10:00",
-  "desc": "신마치 2쵸메, 역에서 도보 10분. 13층 최상층에 천연 온천 '아와유키노유'와 사우나가 있고, 아침 뷔페엔 좋아하는 회를 얹어 먹는 '멧타라동'과 바라야키가 나와요. 조식 6:30~9:30.",
-  "photo": "images/dormy-aomori.jpg",
-  "tabelog": null,
-  "gmap": "https://maps.google.com/?cid=923865470175440264",
-  "savedByUser": true,
-  "userList": [
-   "숙소"
-  ],
-  "googleName": "도미인 아오모리",
-  "googleRating": 4.5,
-  "googleReviews": 819,
-  "googleCategory": "호텔, 일본 스타일 비즈니스 호텔, 일본식 온천, 노천탕, 사우나",
-  "googleCid": "923865470175440264",
-  "mapsUrl": "https://maps.google.com/?cid=923865470175440264"
- },
- {
   "id": "uokuitai",
-  "no": 47,
+  "no": 45,
   "area": "shinaomori",
   "cat": "seafood",
   "name": "우오쿠이노덴 신아오모리역점",
@@ -1185,7 +1127,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "hirakoya",
-  "no": 48,
+  "no": 46,
   "area": "shinaomori",
   "cat": "ramen",
   "name": "주카소바 히라코야",
@@ -1206,7 +1148,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "nagao-nishi",
-  "no": 49,
+  "no": 47,
   "area": "shinaomori",
   "cat": "ramen",
   "name": "나가오 중화소바 니시바이패스 본점",
@@ -1227,7 +1169,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "sapporokan",
-  "no": 50,
+  "no": 48,
   "area": "shinaomori",
   "cat": "ramen",
   "name": "삿포로칸",
@@ -1249,7 +1191,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "mizu-coffee",
-  "no": 51,
+  "no": 49,
   "area": "shinaomori",
   "cat": "cafe",
   "name": "카페 미즈토코히 新青森역점",
@@ -1268,7 +1210,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "takahashi-chuka",
-  "no": 52,
+  "no": 50,
   "area": "hirosaki",
   "cat": "ramen",
   "name": "다카하시 주카소바점",
@@ -1289,7 +1231,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "niboshi-kessha",
-  "no": 53,
+  "no": 51,
   "area": "hirosaki",
   "cat": "ramen",
   "name": "니보시 결사 히로사키점",
@@ -1308,7 +1250,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "domon",
-  "no": 54,
+  "no": 52,
   "area": "hirosaki",
   "cat": "izakaya",
   "name": "도몬",
@@ -1329,7 +1271,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "tsugarushu",
-  "no": 55,
+  "no": 53,
   "area": "hirosaki",
   "cat": "izakaya",
   "name": "쓰가루슈",
@@ -1350,7 +1292,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "kato-saketen",
-  "no": 56,
+  "no": 54,
   "area": "hirosaki",
   "cat": "sake",
   "name": "가토 사케텐",
@@ -1371,7 +1313,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "miura-shuzo",
-  "no": 57,
+  "no": 55,
   "area": "hirosaki",
   "cat": "sake",
   "name": "미우라 슈조 (호하이 양조장)",
@@ -1393,7 +1335,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "grandmerci",
-  "no": 58,
+  "no": 56,
   "area": "hirosaki",
   "cat": "cafe",
   "name": "그랑 메르시",
@@ -1414,7 +1356,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "taisho-roman",
-  "no": 59,
+  "no": 57,
   "area": "hirosaki",
   "cat": "cafe",
   "name": "다이쇼 로망 킷사시쓰",
@@ -1433,7 +1375,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "toptailor",
-  "no": 60,
+  "no": 58,
   "area": "hirosaki",
   "cat": "shop",
   "name": "톱테일러 히로사키점",
@@ -1454,7 +1396,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "minato-shokudo",
-  "no": 61,
+  "no": 59,
   "area": "hachinohe",
   "cat": "seafood",
   "name": "미나토 식당",
@@ -1476,7 +1418,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "hasshoku",
-  "no": 62,
+  "no": 60,
   "area": "hachinohe",
   "cat": "seafood",
   "name": "핫쇼쿠 센터 (하치노헤 시장)",
@@ -1497,7 +1439,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "uomaru",
-  "no": 63,
+  "no": 61,
   "area": "hachinohe",
   "cat": "seafood",
   "name": "우오마루 식당",
@@ -1519,7 +1461,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "kofunato",
-  "no": 64,
+  "no": 62,
   "area": "hachinohe",
   "cat": "seafood",
   "name": "가이세키 료리도 고후나토",
@@ -1540,7 +1482,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "horin",
-  "no": 65,
+  "no": 63,
   "area": "hachinohe",
   "cat": "seafood",
   "name": "이카메시야 호린",
@@ -1559,7 +1501,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "marui",
-  "no": 66,
+  "no": 64,
   "area": "hachinohe",
   "cat": "ramen",
   "name": "주카소바 마루이",
@@ -1581,7 +1523,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "banya",
-  "no": 67,
+  "no": 65,
   "area": "hachinohe",
   "cat": "izakaya",
   "name": "반야",
@@ -1602,7 +1544,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "hasshoku-sake",
-  "no": 68,
+  "no": 66,
   "area": "hachinohe",
   "cat": "sake",
   "name": "핫쇼쿠사카야 지자케혼포",
@@ -1623,7 +1565,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "hachinohe-shuzo",
-  "no": 69,
+  "no": 67,
   "area": "hachinohe",
   "cat": "sake",
   "name": "하치노헤 슈조 (무쓰핫센 양조장)",
@@ -1645,7 +1587,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "kawara-airport",
-  "no": 70,
+  "no": 68,
   "area": "other",
   "cat": "ramen",
   "name": "아오모리 미소 카레 우유 라멘 카와라 아오모리공항점",
@@ -1664,7 +1606,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "always",
-  "no": 71,
+  "no": 69,
   "area": "other",
   "cat": "ramen",
   "name": "아오모리 주카소바 올웨이즈",
@@ -1683,7 +1625,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "kobe-sake",
-  "no": 72,
+  "no": 70,
   "area": "other",
   "cat": "sake",
   "name": "고베 사케텐 (고베 쇼텐)",
@@ -1714,7 +1656,7 @@ window.PLACES_DATA.aomori = [
  },
  {
   "id": "takahashi-sake",
-  "no": 73,
+  "no": 71,
   "area": "other",
   "cat": "sake",
   "name": "사케호 타카하시",
