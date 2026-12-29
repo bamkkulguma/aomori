@@ -32,32 +32,32 @@ window.CITY_CONFIG = {
       accent: "#F2503F",
       headline: "아오모리에서 뭐 먹지?",
       regions: [
-        { key: "all",        label: "아오모리 어디든", modalLabel: "어디든",           icon: "ic-reg-all" },
-        { key: "aomori",     label: "아오모리역·시내", modalLabel: "아오모리역·시내", icon: "ic-reg-aomori" },
-        { key: "shinaomori", label: "신아오모리역",    modalLabel: "신아오모리역",    icon: "ic-reg-shinaomori" },
-        { key: "hirosaki",   label: "히로사키",        modalLabel: "히로사키",        icon: "ic-reg-hirosaki" },
-        { key: "hachinohe",  label: "하치노헤",        modalLabel: "하치노헤",        icon: "ic-reg-hachinohe" },
-        { key: "other",      label: "아오모리공항·기타", modalLabel: "아오모리공항·기타", icon: "ic-reg-other" }
+        { key: "all",        label: "아오모리 어디든", modalLabel: "어디든",           icon: "ic-reg-all",         bg: "#F6D36B" },
+        { key: "aomori",     label: "아오모리역·시내", modalLabel: "아오모리역·시내", icon: "ic-reg-aomori",      bg: "#A9C9F0" },
+        { key: "shinaomori", label: "신아오모리역",    modalLabel: "신아오모리역",    icon: "ic-reg-shinaomori",  bg: "#9AD3A8" },
+        { key: "hirosaki",   label: "히로사키",        modalLabel: "히로사키",        icon: "ic-reg-hirosaki",    bg: "#F2B8CE" },
+        { key: "hachinohe",  label: "하치노헤",        modalLabel: "하치노헤",        icon: "ic-reg-hachinohe",   bg: "#C9B6EC" },
+        { key: "other",      label: "아오모리공항·기타", modalLabel: "아오모리공항·기타", icon: "ic-reg-other",     bg: "#F3B26B" }
       ],
       categories: [
-        { key: "all",       label: "맛있는 거",        modalLabel: "맛있는 거",       color: "#F2A03D", icon: "ic-cat-all" },
-        { key: "seafood",   label: "해산물·놋케동",    modalLabel: "해산물·놋케동",   color: "#2F80ED", icon: "ic-cat-seafood" },
-        { key: "ramen",     label: "라멘(니보시 등)",  modalLabel: "라멘(니보시 등)", color: "#F2994A", icon: "ic-cat-ramen" },
-        { key: "izakaya",   label: "이자카야·향토요리", modalLabel: "이자카야·향토요리", color: "#EB5757", icon: "ic-cat-izakaya" },
-        { key: "sake",      label: "사케·주판점",      modalLabel: "사케·주판점",     color: "#8E5CD9", icon: "ic-cat-sake" },
-        { key: "meat",      label: "야키토리·고기",    modalLabel: "야키토리·고기",   color: "#B5651D", icon: "ic-cat-meat" },
-        { key: "cafe",      label: "카페·사과디저트",  modalLabel: "카페·사과디저트", color: "#E86A92", icon: "ic-cat-cafe" },
-        { key: "shop",      label: "한텐·쇼핑",        modalLabel: "한텐·쇼핑",       color: "#27AE60", icon: "ic-cat-shop" },
-        { key: "stay",      label: "숙소",            modalLabel: "숙소",            color: "#12A594", icon: "ic-cat-stay" }
+        { key: "all",       label: "맛있는 거",        modalLabel: "맛있는 거",       color: "#F2A03D", icon: "ic-cat-all",     bg: "#F6D36B" },
+        { key: "seafood",   label: "해산물·놋케동",    modalLabel: "해산물·놋케동",   color: "#2F80ED", icon: "ic-cat-seafood", bg: "#A9C9F0" },
+        { key: "ramen",     label: "라멘(니보시 등)",  modalLabel: "라멘(니보시 등)", color: "#F2994A", icon: "ic-cat-ramen",   bg: "#F6D36B" },
+        { key: "izakaya",   label: "이자카야·향토요리", modalLabel: "이자카야·향토요리", color: "#EB5757", icon: "ic-cat-izakaya", bg: "#EE9A86" },
+        { key: "sake",      label: "사케·주판점",      modalLabel: "사케·주판점",     color: "#8E5CD9", icon: "ic-cat-sake",    bg: "#C9B6EC" },
+        { key: "meat",      label: "야키토리·고기",    modalLabel: "야키토리·고기",   color: "#B5651D", icon: "ic-cat-meat",    bg: "#F3B26B" },
+        { key: "cafe",      label: "카페·사과디저트",  modalLabel: "카페·사과디저트", color: "#E86A92", icon: "ic-cat-cafe",    bg: "#F2B8CE" },
+        { key: "shop",      label: "한텐·쇼핑",        modalLabel: "한텐·쇼핑",       color: "#27AE60", icon: "ic-cat-shop",    bg: "#9AD3A8" },
+        { key: "stay",      label: "숙소",            modalLabel: "숙소",            color: "#12A594", icon: "ic-cat-stay",    bg: "#8FD3CB" }
       ],
       footer: "© 밤꿀구마 · Aomori Map",
-      dataNote: "타베로그·구글 평점과 영업·휴무는 2026-12-29 확인 기준이에요. ★ 내 저장은 예지의 Google Maps 저장 목록에서 가져왔어요. 방문 전에 한 번 더 확인해 주세요."
+      dataNote: "타베로그·구글 평점과 영업·휴무는 2026-12-29 확인 기준이에요. 방문 전에 한 번 더 확인해 주세요."
     },
 
-    /* --- slots for the next cities (wired to the header switcher) --- */
+    /* --- next cities (wired to the header switcher) --- */
     yokohama: {
       id: "yokohama", name: "요코하마", nameJa: "横浜",
-      comingSoon: true
+      url: "https://bamkkulguma.github.io/yokohama/"
     },
     kumamoto: {
       id: "kumamoto", name: "구마모토", nameJa: "熊本",

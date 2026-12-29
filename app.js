@@ -22,7 +22,9 @@
     check: '<svg viewBox="0 0 24 24" class="ic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     pin: '<svg viewBox="0 0 24 24" class="ic"><path d="M12 21s-6-5.6-6-11a6 6 0 1112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
     heart: '<svg viewBox="0 0 24 24" class="ic"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" class="ic" style="width:15px;height:15px"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+    arrow: '<svg viewBox="0 0 24 24" class="ic" style="width:15px;height:15px"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+    chevD: '<svg viewBox="0 0 24 24" class="ic"><path d="M6 9l6 6 6-6"/></svg>',
+    chevU: '<svg viewBox="0 0 24 24" class="ic"><path d="M6 15l6-6 6 6"/></svg>'
   };
 
   const ART = {
@@ -78,7 +80,10 @@
       '<svg viewBox="0 0 64 64" class="art"><path d="M32 7l7.4 15.2 16.6 2.4-12 11.7 2.8 16.6L32 44.9 17.2 52.9 20 36.3 8 24.6l16.6-2.4z" fill="#FFC21A" stroke="#E0A100" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 24c2-4 7-6 11-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
 
     "ic-heart-big":
-      '<svg viewBox="0 0 64 64" class="art"><path d="M32 54S10 40.8 10 24a12 12 0 0121-7.8A12 12 0 0154 24c0 16.8-22 30-22 30z" fill="#F7C6CF" stroke="#E86A92" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 24c0-4 3-6.6 6-6.8" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'
+      '<svg viewBox="0 0 64 64" class="art"><path d="M32 54S10 40.8 10 24a12 12 0 0121-7.8A12 12 0 0154 24c0 16.8-22 30-22 30z" fill="#F7C6CF" stroke="#E86A92" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 24c0-4 3-6.6 6-6.8" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+
+    "ic-heart-red":
+      '<svg viewBox="0 0 64 64" class="art"><path d="M32 56S7 41.6 7 23.6C7 14.4 14.2 8 22.4 8c4.4 0 7.8 1.9 9.6 4.9C33.8 9.9 37.2 8 41.6 8 49.8 8 57 14.4 57 23.6 57 41.6 32 56 32 56z" fill="#E8503F"/><path d="M17.5 23.2c0-5.2 3.4-8.8 7.8-9.6" stroke="#FFB3A8" stroke-width="3.8" stroke-linecap="round" fill="none"/></svg>'
   };
 
   /* ======================= STATE ======================= */
@@ -90,19 +95,35 @@
     cat: "all",
     sort: "no",
     hideClosed: false,
-    mine: false,
     q: "",
     searchOpen: false,
-    randomId: null
+    randomId: null,
+    folderBy: "cat",
+    savedTab: "want"
   };
-  const LS_SAVED = "bamkkulguma-aomori-saved-v1";
-  let saved = new Set();
+  /* 내 목록 — 가고 싶어요(want) / 가봤어요(been), both kept in localStorage */
+  const LS_SAVED = "bamkkulguma-aomori-saved-v2";
+  const LS_SAVED_OLD = "bamkkulguma-aomori-saved-v1";
+  const LS_SAVED_TAB = "bamkkulguma-aomori-savetab";
+  let want = new Set();
+  let been = new Set();
   try {
-    const raw = JSON.parse(localStorage.getItem(LS_SAVED) || "[]");
-    if (Array.isArray(raw)) saved = new Set(raw);
+    const raw = JSON.parse(localStorage.getItem(LS_SAVED) || "null");
+    if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.want)) want = new Set(raw.want);
+      if (Array.isArray(raw.been)) been = new Set(raw.been);
+    } else {
+      const old = JSON.parse(localStorage.getItem(LS_SAVED_OLD) || "[]");
+      if (Array.isArray(old)) want = new Set(old);
+    }
+  } catch (e) {}
+  let savedTabPref = "want";
+  try {
+    const t = localStorage.getItem(LS_SAVED_TAB);
+    if (t === "want" || t === "been") savedTabPref = t;
   } catch (e) {}
 
-  let state = Object.assign({}, DEFAULT);
+  let state = Object.assign({}, DEFAULT, { savedTab: savedTabPref });
   let userLoc = null;
   let activeId = null;
   let mapCollapsed = false;
@@ -166,7 +187,6 @@
       if (state.region !== "all" && p.area !== state.region) return false;
       if (state.cat !== "all" && p.cat !== state.cat) return false;
       if (state.hideClosed && closedToday(p)) return false;
-      if (state.mine && !p.savedByUser) return false;
       if (state.q && !matchesQuery(p, state.q)) return false;
       return true;
     });
@@ -183,7 +203,7 @@
     return list;
   }
 
-  const isFiltered = () => state.region !== "all" || state.cat !== "all" || state.hideClosed || state.mine || !!state.q;
+  const isFiltered = () => state.region !== "all" || state.cat !== "all" || state.hideClosed || !!state.q;
 
   /* ======================= HISTORY ======================= */
   function hist(s) {
@@ -196,10 +216,11 @@
       cat: s.cat,
       sort: s.sort,
       hideClosed: s.hideClosed,
-      mine: !!s.mine,
       q: s.q,
       searchOpen: s.searchOpen,
-      randomId: s.randomId
+      randomId: s.randomId,
+      folderBy: s.folderBy,
+      savedTab: s.savedTab
     };
   }
   function navigate(patch) {
@@ -260,7 +281,7 @@
       if (b.dataset.tab === state.tab) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
-    const n = saved.size;
+    const n = want.size;
     els.nsv.hidden = n === 0;
     els.nsv.textContent = n;
   }
@@ -271,10 +292,17 @@
     return '<span class="tag g" title="구글 지도 평점">구글 ' + Number(p.googleRating).toFixed(1) + (p.googleReviews != null ? " (" + p.googleReviews + ")" : "") + "</span>";
   }
 
-  function cardHTML(p) {
+  function cardHTML(p, ctx) {
     const c = cityCfg();
-    const isSaved = saved.has(p.id);
+    const isWant = want.has(p.id);
     const isOff = closedToday(p);
+    let moveBtn = "";
+    if (ctx === "saved") {
+      moveBtn =
+        state.savedTab === "want"
+          ? '<button class="tagbtn" type="button" data-seen="' + p.id + '">가봤어요 ✓</button>'
+          : '<button class="tagbtn ghost" type="button" data-towant="' + p.id + '">가고 싶어요 ♡</button>';
+    }
     return (
       '<li class="card' + (activeId === p.id ? " on" : "") + '" data-id="' + p.id + '" style="--c:' + catColor(p.cat) + '">' +
       '<div class="ph"><img src="' + photoOf(p) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'images/ph-shop.svg\'">' +
@@ -285,13 +313,13 @@
       '<p class="ja">' + esc(p.ja) + "</p>" +
       '<p class="memo">' + esc(p.desc) + "</p>" +
       '<div class="tags">' +
-      (p.savedByUser ? '<span class="tag mine" title="예지의 구글맵 저장 목록">★ 내 저장</span>' : "") +
       (p.rating != null ? '<span class="tag rate">타베로그 ' + p.rating.toFixed(2) + "</span>" : "") +
       googleTag(p) +
       (p.price ? '<span class="tag">' + esc(p.price) + "</span>" : "") +
       (isOff ? '<span class="tag off">오늘 정기휴무</span>' : "") +
+      moveBtn +
       "</div></div>" +
-      '<button class="act sv" type="button" data-save="' + p.id + '" aria-pressed="' + isSaved + '" aria-label="' + esc(p.name) + ' 저장">' + IC.heart + "</button>" +
+      '<button class="act sv" type="button" data-save="' + p.id + '" aria-pressed="' + isWant + '" aria-label="' + esc(p.name) + ' 가고 싶어요">' + IC.heart + "</button>" +
       '<a class="act gm" href="' + esc(p.gmap) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 구글 지도 열기">' + IC.pin + "</a>" +
       "</li>"
     );
@@ -310,7 +338,6 @@
     else if (state.region === "all") base = c.modalLabel;
     else if (state.cat === "all") base = r.modalLabel;
     else base = r.modalLabel + " · " + c.modalLabel;
-    if (state.mine) base = base === "모든 맛집" ? "★ 내 저장" : base + " · ★ 내 저장";
     return base;
   }
 
@@ -321,10 +348,10 @@
     h +=
       '<div class="opts">' +
       '<button class="pill" type="button" id="sortbtn" aria-haspopup="dialog">' + IC.sort + "<span>" + esc(sortOf(state.sort).short) + "</span></button>" +
-      '<button class="pill" type="button" id="minebtn" aria-pressed="' + state.mine + '" title="예지의 구글맵 저장 목록">' + IC.star + "<span>내 저장</span></button>" +
       '<button class="pill" type="button" id="todaybtn" aria-pressed="' + state.hideClosed + '">' + IC.clock + "<span>오늘 휴무 빼기</span></button>" +
       (isFiltered() ? '<button class="pill" type="button" id="resetbtn">필터 초기화</button>' : "") +
-      "</div>";
+      "</div>" +
+      "";
     if (!list.length) {
       h +=
         '<div class="empty"><div style="width:104px;margin:0 auto 12px">' + ART["ic-city"] + "</div>" +
@@ -339,52 +366,75 @@
   }
 
   /* ======================= RENDER: FOLDERS ======================= */
-  const FOLDER_TINTS = ["#E4EEFB", "#FDECD8", "#FBE0DE", "#ECE3FA", "#F8DDE7", "#E1F2E7", "#FBE9C9"];
+  function folderCardHTML(kind, item, places) {
+    const withPhoto = places.filter((p) => p.photo);
+    const pool = withPhoto.length ? withPhoto : places;
+    const n = Math.max(1, pool.length);
+    const imgs = [0, 1, 2].map((i) => photoOf(pool[i % n]));
+    return (
+      '<li><button class="fcard" type="button" data-folder="' + (kind === "cat" ? "cat:" : "reg:") + item.key + '" style="--fbg:' + item.bg + '">' +
+      '<span class="fphotos" aria-hidden="true">' +
+      imgs
+        .map((src, i) => '<span class="fph p' + (i + 1) + '"><img src="' + src + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'images/ph-shop.svg\'"></span>')
+        .join("") +
+      "</span>" +
+      '<span class="fbody"><b class="fname">' + esc(item.modalLabel) + '</b><span class="fcnt">' + places.length + "곳</span>" +
+      '<span class="fic" aria-hidden="true">' + ART[item.icon] + "</span></span></button></li>"
+    );
+  }
+
   function folderHTML() {
     const c = cityCfg();
     const all = placesAll();
-    let h = '<div class="vhead"><h2>폴더<small>' + all.length + "곳</small></h2></div>";
-    const nSaved = all.filter((p) => p.savedByUser).length;
-    if (nSaved) {
-      h += '<section class="folder-sec"><h3>내 구글맵 저장</h3><ul class="folders">' +
-        '<li><button class="folder folder-mine" type="button" data-folder="mine" style="--f:#F2503F;background:#FFF3BF">' +
-        '<span class="fart">' + ART["ic-star"] + '</span><span class="ftxt"><b>★ 내 저장</b><small>' + nSaved + "곳 · 내 Google Maps 저장</small></span></button></li></ul></section>";
+    const by = state.folderBy === "area" ? "area" : "cat";
+    let h = '<div class="vhead"><h2>' + esc(c.name) + " 맛집 폴더<small>" + all.length + "곳</small></h2></div>";
+    h +=
+      '<div class="seg" role="tablist" aria-label="폴더 구분">' +
+      '<button type="button" role="tab" data-folderby="cat" aria-pressed="' + (by === "cat") + '">음식별</button>' +
+      '<button type="button" role="tab" data-folderby="area" aria-pressed="' + (by === "area") + '">동네별</button>' +
+      "</div>";
+    h += '<ul class="fgrid">';
+    if (by === "cat") {
+      c.categories
+        .filter((x) => x.key !== "all")
+        .forEach((x) => {
+          const places = all.filter((p) => p.cat === x.key).sort((a, b) => a.no - b.no);
+          h += folderCardHTML("cat", x, places);
+        });
+    } else {
+      c.regions
+        .filter((x) => x.key !== "all")
+        .forEach((r) => {
+          const places = all.filter((p) => p.area === r.key).sort((a, b) => a.no - b.no);
+          h += folderCardHTML("reg", r, places);
+        });
     }
-    h += '<section class="folder-sec"><h3>카테고리별</h3><ul class="folders">';
-    c.categories
-      .filter((x) => x.key !== "all")
-      .forEach((x, i) => {
-        const n = all.filter((p) => p.cat === x.key).length;
-        h +=
-          '<li><button class="folder" type="button" data-folder="cat:' + x.key + '" style="--f:' + x.color + ";background:" + FOLDER_TINTS[i % FOLDER_TINTS.length] + '">' +
-          '<span class="fart">' + ART[x.icon] + "</span><b>" + esc(x.modalLabel) + "</b><small>" + n + "곳</small></button></li>";
-      });
-    h += "</ul></section>";
-    h += '<section class="folder-sec"><h3>지역별</h3><ul class="folders">';
-    c.regions
-      .filter((x) => x.key !== "all")
-      .forEach((r, i) => {
-        const n = all.filter((p) => p.area === r.key).length;
-        const tint = ["#FBE9C9", "#E4EEFB", "#FDECD8", "#FBE0DE", "#E1F2E7"][i % 5];
-        h +=
-          '<li><button class="folder" type="button" data-folder="reg:' + r.key + '" style="--f:' + c.accent + ";background:" + tint + '">' +
-          '<span class="fart">' + ART[r.icon] + "</span><b>" + esc(r.modalLabel) + "</b><small>" + n + "곳</small></button></li>";
-      });
-    h += "</ul></section>" + footHTML();
+    h += "</ul>" + footHTML();
     return h;
   }
 
   /* ======================= RENDER: SAVED ======================= */
   function savedHTML() {
-    const items = placesAll().filter((p) => saved.has(p.id)).sort((a, b) => a.no - b.no);
-    let h = '<div class="vhead"><h2>저장한 곳<small>' + items.length + "곳</small></h2></div>";
+    const c = cityCfg();
+    const all = placesAll();
+    const tab = state.savedTab === "been" ? "been" : "want";
+    const set = tab === "been" ? been : want;
+    const items = all.filter((p) => set.has(p.id)).sort((a, b) => a.no - b.no);
+    const wantMode = tab === "want";
+    let h = '<div class="vhead"><h2>내 ' + esc(c.name) + " 목록</h2></div>";
+    h +=
+      '<div class="seg" role="tablist" aria-label="내 목록 구분">' +
+      '<button type="button" role="tab" data-savetab="want" aria-pressed="' + wantMode + '">가고 싶어요 ' + want.size + "</button>" +
+      '<button type="button" role="tab" data-savetab="been" aria-pressed="' + !wantMode + '">가봤어요 ' + been.size + "</button>" +
+      "</div>";
     if (!items.length) {
       h +=
-        '<div class="empty"><div style="width:96px;margin:0 auto 12px">' + ART["ic-heart-big"] + "</div>" +
-        "<b>아직 저장한 곳이 없어요</b><span>마음에 드는 가게의 ♥를 눌러 모아 봐요.</span><br>" +
-        '<button class="pill dark" type="button" data-goto="map">지도로 보러 가기</button></div>';
+        '<div class="empty heart-empty"><div class="big-heart">' + ART["ic-heart-red"] + "</div>" +
+        "<b>" + (wantMode ? "가고 싶은 곳을 담아 보세요" : "다녀온 곳을 모아 보세요") + "</b>" +
+        "<span>" + (wantMode ? "하트를 누른 가게로 동선을 만들고 친구에게 보낼 수 있어요." : "가본 가게는 ‘가봤어요’로 옮겨 여기에 모아 둘 수 있어요.") + "</span>" +
+        '<div class="empty-cta"><button class="pill dark" type="button" data-goto-folder>폴더 둘러보기</button></div></div>';
     } else {
-      h += '<ul class="list">' + items.map(cardHTML).join("") + "</ul>";
+      h += '<ul class="list">' + items.map((p) => cardHTML(p, "saved")).join("") + "</ul>";
     }
     h += footHTML();
     return h;
@@ -435,12 +485,13 @@
           .map((ct) => {
             const active = ct.id === state.city;
             const soon = !!ct.comingSoon;
+            const link = !!ct.url;
             const icon = ct.id === "aomori" ? ART["ic-city"] : ART["ic-reg-all"];
-            const sub = soon ? "다음에 열려요" : (DATA[ct.id] || []).length + "곳 · 지금 보는 중";
+            const sub = soon ? "다음에 열려요" : active ? (DATA[ct.id] || []).length + "곳 · 지금 보는 중" : link ? "지도 보러 가기" : "";
             return (
               '<li><button class="city-row' + (active ? " on" : "") + '" type="button" data-city="' + ct.id + '">' +
               '<span class="city-ic">' + icon + "</span><span><b>" + esc(ct.name) + "</b><small>" + esc(sub) + "</small></span>" +
-              (soon ? '<span class="soon">준비 중</span>' : active ? '<span class="soon" style="background:#222;color:#fff">지금</span>' : "") +
+              (soon ? '<span class="soon">준비 중</span>' : active ? '<span class="soon dark">지금</span>' : link ? '<span class="soon go">이동 ' + IC.arrow + "</span>" : "") +
               "</button></li>"
             );
           })
@@ -469,27 +520,18 @@
       case "random": {
         const p = byId(state.randomId) || filteredPlaces()[0] || all[0];
         if (!p) return "";
-        const isSaved = saved.has(p.id);
+        const subMeta =
+          esc(catOf(p.cat).modalLabel) + " · " + esc(regionOf(p.area).modalLabel) + (p.rating != null ? " · 타베로그 " + p.rating.toFixed(2) : "");
         return (
-          '<button class="close x" type="button" data-close aria-label="닫기">' + IC.x + "</button>" +
-          '<div class="random" style="--c:' + catColor(p.cat) + '">' +
-          '<div class="slot"><img src="' + photoOf(p) + '" alt="" onerror="this.onerror=null;this.src=\'images/ph-shop.svg\'"><span class="pin-badge">' + p.no + "</span></div>" +
-          "<h3>" + esc(p.name) + '</h3><p class="ja">' + esc(p.ja) + "</p>" +
-          '<p class="meta">' + esc(catOf(p.cat).modalLabel) + " · " + esc(regionOf(p.area).modalLabel) + " · " + esc(p.hours) + "</p>" +
-          '<p class="memo">' + esc(p.desc) + "</p>" +
-          '<div class="tags" style="margin-top:10px">' +
-          (p.savedByUser ? '<span class="tag mine">★ 내 저장</span>' : "") +
-          (p.rating != null ? '<span class="tag rate">타베로그 ' + p.rating.toFixed(2) + "</span>" : "") +
-          googleTag(p) +
-          (p.price ? '<span class="tag">' + esc(p.price) + "</span>" : "") +
-          (closedToday(p) ? '<span class="tag off">오늘 정기휴무</span>' : "") +
-          "</div>" +
+          '<div class="sheet-head"><h2>오늘은 여기 어때요?</h2><button class="close" type="button" data-close aria-label="닫기">' + IC.x + "</button></div>" +
+          '<div class="random">' +
+          '<div class="slot"><img src="' + photoOf(p) + '" alt="" onerror="this.onerror=null;this.src=\'images/ph-shop.svg\'"></div>' +
+          "<h3>" + esc(p.name) + "</h3>" +
+          '<p class="meta">' + subMeta + "</p>" +
           '<div class="two">' +
-          '<button class="pill" type="button" data-rand-again>🎲 다시 뽑기</button>' +
-          '<button class="pill dark" type="button" data-rand-go="' + p.id + '">지도에서 보기</button>' +
-          "</div>" +
-          '<button class="pill" type="button" data-rand-save="' + p.id + '" aria-pressed="' + isSaved + '" style="margin-top:8px;height:46px">' + IC.heart + " " + (isSaved ? "저장됨" : "저장하기") + "</button>" +
-          "</div>"
+          '<button class="pill white" type="button" data-rand-again>다시 뽑기</button>' +
+          '<button class="pill dark" type="button" data-rand-go="' + p.id + '">여기로 갈래요</button>' +
+          "</div></div>"
         );
       }
       default:
@@ -530,7 +572,6 @@
       '<div class="pop-top"><span class="pop-pin">' + p.no + '</span><span class="pop-cat">' + esc(catOf(p.cat).modalLabel) + " · " + esc(regionOf(p.area).modalLabel) + "</span></div>" +
       "<b>" + esc(p.name) + '</b><span class="pop-ja">' + esc(p.ja) + "</span>" +
       '<div class="pop-tags">' +
-      (p.savedByUser ? '<span class="tag mine">★ 내 저장</span>' : "") +
       (p.rating != null ? '<span class="tag rate">타베로그 ' + p.rating.toFixed(2) + "</span>" : "") +
       googleTag(p) +
       (p.price ? '<span class="tag">' + esc(p.price) + "</span>" : "") +
@@ -668,25 +709,50 @@
     else commit({ searchOpen: false, q: "" });
   }
 
-  function toggleSave(id) {
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
+  function storeSaved() {
     try {
-      localStorage.setItem(LS_SAVED, JSON.stringify(Array.from(saved)));
+      localStorage.setItem(LS_SAVED, JSON.stringify({ want: Array.from(want), been: Array.from(been) }));
     } catch (e) {}
+  }
+  function refreshSaveButtons(id) {
     $$('[data-save="' + id + '"]').forEach((b) => {
-      b.setAttribute("aria-pressed", saved.has(id) ? "true" : "false");
+      b.setAttribute("aria-pressed", want.has(id) ? "true" : "false");
       b.classList.remove("pop-in");
-      if (saved.has(id)) {
+      if (want.has(id)) {
         void b.offsetWidth;
         b.classList.add("pop-in");
       }
     });
-    const n = saved.size;
+    const n = want.size;
     els.nsv.hidden = n === 0;
     els.nsv.textContent = n;
+  }
+  function toggleWant(id) {
+    if (want.has(id)) want.delete(id);
+    else {
+      want.add(id);
+      been.delete(id);
+    }
+    storeSaved();
+    refreshSaveButtons(id);
     if (state.tab === "saved") render();
-    toast(saved.has(id) ? "저장했어요 ♥" : "저장을 풀었어요");
+    toast(want.has(id) ? "가고 싶어요에 담았어요 ♥" : "가고 싶은 곳에서 뺐어요");
+  }
+  function markBeen(id) {
+    been.add(id);
+    want.delete(id);
+    storeSaved();
+    refreshSaveButtons(id);
+    render();
+    toast("가봤어요로 옮겼어요 ✓");
+  }
+  function markWant(id) {
+    want.add(id);
+    been.delete(id);
+    storeSaved();
+    refreshSaveButtons(id);
+    render();
+    toast("가고 싶어요로 되돌렸어요 ♥");
   }
 
   function pickRandomId() {
@@ -726,10 +792,13 @@
 
   /* ======================= RENDER ALL ======================= */
   function render() {
-    if (!CFG.cities[state.city] || CFG.cities[state.city].comingSoon) state.city = CFG.defaultCity;
+    if (state.sheet) els.toast.hidden = true;
+    if (!CFG.cities[state.city] || !DATA[state.city]) state.city = CFG.defaultCity;
     if (regionOf(state.region).key !== state.region) state.region = "all";
     if (catOf(state.cat).key !== state.cat) state.cat = "all";
     if (sortOf(state.sort).key !== state.sort) state.sort = "no";
+    if (state.folderBy !== "cat" && state.folderBy !== "area") state.folderBy = "cat";
+    if (state.savedTab !== "want" && state.savedTab !== "been") state.savedTab = "want";
     document.body.dataset.tab = state.tab;
     renderHead();
     renderNav();
@@ -782,7 +851,7 @@
     });
 
     els.sheet.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-close],[data-pick-region],[data-pick-cat],[data-city],[data-pick-sort],[data-rand-again],[data-rand-go],[data-rand-save]");
+      const t = e.target.closest("[data-close],[data-pick-region],[data-pick-cat],[data-city],[data-pick-sort],[data-rand-again],[data-rand-go]");
       if (!t) return;
       if (t.hasAttribute("data-close")) {
         backSheet();
@@ -801,7 +870,11 @@
           commit({ sheet: null });
           return;
         }
-        commit({ city: ct.id, sheet: null, tab: "map", region: "all", cat: "all", sort: "no", q: "", hideClosed: false, mine: false, randomId: null });
+        if (ct.url) {
+          window.location.href = ct.url;
+          return;
+        }
+        commit({ city: ct.id, sheet: null, tab: "map", region: "all", cat: "all", sort: "no", q: "", hideClosed: false, randomId: null });
       } else if (t.dataset.pickSort) {
         const key = t.dataset.pickSort;
         if (key === "near") {
@@ -815,16 +888,23 @@
         const id = t.dataset.randGo;
         commit({ sheet: null, tab: "map" });
         setTimeout(() => selectPlace(id, "card"), 60);
-      } else if (t.dataset.randSave) {
-        toggleSave(t.dataset.randSave);
-        els.sheet.innerHTML = sheetHTML();
       }
     });
 
     els.view.addEventListener("click", (e) => {
       const saveBtn = e.target.closest("[data-save]");
       if (saveBtn) {
-        toggleSave(saveBtn.dataset.save);
+        toggleWant(saveBtn.dataset.save);
+        return;
+      }
+      const seenBtn = e.target.closest("[data-seen]");
+      if (seenBtn) {
+        markBeen(seenBtn.dataset.seen);
+        return;
+      }
+      const backWantBtn = e.target.closest("[data-towant]");
+      if (backWantBtn) {
+        markWant(backWantBtn.dataset.towant);
         return;
       }
       const openBtn = e.target.closest("[data-open]");
@@ -835,9 +915,26 @@
       const folderBtn = e.target.closest("[data-folder]");
       if (folderBtn) {
         const v = folderBtn.dataset.folder;
-        if (v === "mine") navigate({ tab: "map", mine: true, region: "all", cat: "all" });
-        else if (v.indexOf("cat:") === 0) navigate({ tab: "map", region: "all", cat: v.slice(4), mine: false });
-        else if (v.indexOf("reg:") === 0) navigate({ tab: "map", cat: "all", region: v.slice(4), mine: false });
+        if (v.indexOf("cat:") === 0) navigate({ tab: "map", region: "all", cat: v.slice(4) });
+        else if (v.indexOf("reg:") === 0) navigate({ tab: "map", cat: "all", region: v.slice(4) });
+        return;
+      }
+      const folderByBtn = e.target.closest("[data-folderby]");
+      if (folderByBtn) {
+        commit({ folderBy: folderByBtn.dataset.folderby });
+        return;
+      }
+      const savetabBtn = e.target.closest("[data-savetab]");
+      if (savetabBtn) {
+        const v = savetabBtn.dataset.savetab;
+        try {
+          localStorage.setItem(LS_SAVED_TAB, v);
+        } catch (err) {}
+        commit({ savedTab: v });
+        return;
+      }
+      if (e.target.closest("[data-goto-folder]")) {
+        navigate({ tab: "folder", sheet: null });
         return;
       }
       if (e.target.closest("[data-goto='map']")) {
@@ -848,16 +945,12 @@
         navigate({ sheet: "sort" });
         return;
       }
-      if (e.target.closest("#minebtn")) {
-        commit({ mine: !state.mine });
-        return;
-      }
       if (e.target.closest("#todaybtn")) {
         commit({ hideClosed: !state.hideClosed });
         return;
       }
       if (e.target.closest("#resetbtn") || e.target.closest("[data-reset]")) {
-        commit({ region: "all", cat: "all", hideClosed: false, mine: false, q: "", searchOpen: false });
+        commit({ region: "all", cat: "all", hideClosed: false, q: "", searchOpen: false });
         els.q.value = "";
         return;
       }
@@ -868,7 +961,7 @@
     els.maptoggle.addEventListener("click", () => {
       mapCollapsed = !mapCollapsed;
       document.body.classList.toggle("map-collapsed", mapCollapsed);
-      els.maptoggle.textContent = mapCollapsed ? "지도 펼치기" : "지도 접기";
+      els.maptoggle.innerHTML = mapCollapsed ? IC.chevU + "<span>지도 펼치기</span>" : IC.chevD + "<span>지도 접기</span>";
       setTimeout(() => map && map.invalidateSize(), 300);
     });
     els.mapreset.addEventListener("click", () => fitBounds(filteredPlaces()));
@@ -881,9 +974,10 @@
   /* ======================= BOOT ======================= */
   function boot() {
     cacheEls();
+    els.maptoggle.innerHTML = IC.chevD + "<span>지도 접기</span>";
     bind();
     initMap();
-    if (history.state && history.state.__am) state = Object.assign({}, DEFAULT, history.state);
+    if (history.state && history.state.__am) state = Object.assign({}, DEFAULT, { savedTab: savedTabPref }, history.state);
     history.replaceState(hist(state), "");
     render();
   }
